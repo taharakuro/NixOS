@@ -9,7 +9,6 @@
       networkmanager-l2tp
     ];
   };
-  networking.networkmanager.unmanaged = [ "enp116s0f3u1" ];
 
   networking.interfaces.enp116s0f3u1.ipv4.addresses = [{
     address = "192.168.50.1";
