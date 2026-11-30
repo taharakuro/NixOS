@@ -17,7 +17,7 @@
 
   networking.nat = {
     enable = true;
-    externalInterface = "wlp1s0";
+    externalInterface = "kuro-fi2jantit";
     internalInterfaces = [ "enp116s0f3u1" ];
   };
 
