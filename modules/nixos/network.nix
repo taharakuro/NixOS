@@ -25,10 +25,13 @@
 
   services.dnsmasq = {
     enable = true;
+    resolveLocalQueries = false;
     settings = {
       interface = "enp116s0f3u1";
       bind-interfaces = true;
       dhcp-range = "192.168.50.100,192.168.50.200,12h";
+      no-resolv = true;
+      server = [ "1.1.1.1" "8.8.8.8" ];
     };
   };
 }
