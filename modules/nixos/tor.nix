@@ -21,7 +21,7 @@
         {
           addr = "127.0.0.1";
           port = 9063;
-          flags = [ "IsolateClientAddr" ];
+          flags = [ "IsolateDestAddr" "IsolateDestPort" ];
         }
       ];
       CookieAuthentication = true;
