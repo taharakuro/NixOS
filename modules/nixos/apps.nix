@@ -17,7 +17,6 @@
       enable = true;
       package = pkgs.waydroid-nftables;
     };
-    vmware.host.enable = true;
     docker = {
       enable = true;
       autoPrune = {
