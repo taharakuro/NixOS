@@ -27,7 +27,7 @@
     # ВРЕМЕННО выключено: сборка aggregated-modules падает на vmmon.ko.cer /
     # vmnet.ko.cer (у внешних модулей VMware нет .cer, а nixpkgs ждёт его для
     # каждой записи modules.order). Вернуть, когда починят в nixpkgs.
-    # vmware.host.enable = true;
+    vmware.host.enable = true;
   };
 
   # Только то, что нужно системе и root. Пользовательские утилиты — в home/packages.nix.
