@@ -13,6 +13,7 @@
       "audio"
       "docker" # = root без пароля; см. rootless docker как более безопасную альтернативу
       "wireshark"
+      "gamemode"
     ];
   };
 }

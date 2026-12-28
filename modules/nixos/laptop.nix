@@ -1,4 +1,4 @@
-# ThinkPad T14s Gen 3 (AMD): прошивки, батарея, охлаждение, питание.
+# ThinkPad T14s Gen 3 (AMD): прошивки, охлаждение, питание.
 {
   services = {
     # Обновления прошивок работают, только если в BIOS включено
@@ -6,14 +6,6 @@
     # прошивка 0.1.40 у T14s Gen 3 (AMD) вызывает сбои — ArchWiki предупреждает
     # об этом прямо; если после обновления BIOS пошли странности, смотрите туда.
     fwupd.enable = true;
-
-    # Пороги заряда батареи через нативный интерфейс thinkpad_acpi (ядро >= 5.17,
-    # /sys/class/power_supply/BAT0/charge_control_{start,end}_threshold) — без
-    # tp_smapi/acpi_call. 75/80 — консервативный ориентир, если ноутбук часто
-    # работает от сети; подправьте под свой сценарий.
-    udev.extraRules = ''
-      ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="BAT0", ATTR{charge_control_start_threshold}="75", ATTR{charge_control_end_threshold}="80"
-    '';
 
     thinkfan = {
       enable = true;

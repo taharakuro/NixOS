@@ -18,8 +18,6 @@
     pavucontrol
     networkmanagerapplet
     fuzzel
-    mako
-    noctalia
 
     # приложения
     telegram-desktop

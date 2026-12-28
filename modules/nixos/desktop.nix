@@ -21,7 +21,7 @@
         package = pkgs.bibata-cursors;
         name = "Bibata-Modern-Ice";
       };
-      settings.cursor.size = 12;
+      settings.cursor.size = 24;
     };
   };
 
@@ -36,6 +36,13 @@
     "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
     "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
   ];
+
+  # Wayland для Chromium/Electron: задаётся на уровне системы, чтобы переменные
+  # получали и приложения, запущенные из niri и лаунчера
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    ELECTRON_OZONE_PLATFORM_HINT = "auto";
+  };
 
   environment.systemPackages = with pkgs; [
     xwayland-satellite
