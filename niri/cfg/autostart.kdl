@@ -1,0 +1,6 @@
+// ────────────── Startup Applications ──────────────
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
+
+spawn-at-startup "noctalia"
+spawn-sh-at-startup "steam -silent"
+spawn-sh-at-startup "discord --start-minimized"
