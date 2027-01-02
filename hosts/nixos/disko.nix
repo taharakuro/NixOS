@@ -48,7 +48,7 @@ in
                 mountpoint = "/nix";
                 mountOptions = btrfsOpts;
               };
-              # Используется services.snapper.configs.root в configuration.nix —
+              # Используется services.snapper.configs.root в modules/nixos/storage.nix,
               # сам по себе субволюм ничего не снапшотит.
               "@snapshots" = {
                 mountpoint = "/.snapshots";

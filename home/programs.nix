@@ -1,4 +1,12 @@
 {
+  # Агент polkit: без него графические программы (GNOME Disks, Nautilus и т.п.)
+  # не могут спросить пароль. Noctalia объединяет все *.toml из своего каталога,
+  # поэтому ваш config.toml и настройки из GUI не затрагиваются.
+  xdg.configFile."noctalia/nixos.toml".text = ''
+    [shell]
+    polkit_agent = true
+  '';
+
   programs = {
     noctalia.enable = true;
     kitty = {

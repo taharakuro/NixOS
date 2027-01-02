@@ -5,8 +5,9 @@
     loader = {
       systemd-boot = {
         enable = true;
-        # ESP всего 512M, а каждое поколение с zen-ядром кладёт туда ядро + initrd
-        configurationLimit = 10;
+        # ESP всего 512M, а поколения с разными zen-ядром/initrd занимают там
+        # десятки мегабайт каждое; с запасом, чтобы /boot не переполнился
+        configurationLimit = 5;
         # без LUKS правка cmdline в меню загрузки (init=/bin/sh) даёт root за секунды
         editor = false;
       };

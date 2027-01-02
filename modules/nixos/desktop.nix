@@ -1,13 +1,11 @@
 { pkgs, ... }:
 
 {
+  # dconf, polkit, порталы (gtk и gnome) и gnome-keyring включает programs.niri
   programs = {
     niri.enable = true;
-    dconf.enable = true;
     gnome-disks.enable = true; # gnome-disk-utility
   };
-
-  security.polkit.enable = true;
 
   services = {
     udisks2.enable = true; # монтирование дисков из nautilus/gnome-disks
@@ -25,23 +23,17 @@
     };
   };
 
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ]; # portal-gnome уже добавляет programs.niri
-  };
-
-  # TODO: проверить, нужен ли ещё этот костыль — убрать, пересобрать и посмотреть,
-  # не пропали ли настройки GTK/dconf в приложениях без обёртки.
-  environment.sessionVariables.XDG_DATA_DIRS = [
-    "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
-    "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
-  ];
-
-  # Wayland для Chromium/Electron: задаётся на уровне системы, чтобы переменные
-  # получали и приложения, запущенные из niri и лаунчера
   environment.sessionVariables = {
+    # Wayland для Chromium/Electron, в том числе запущенных из niri и лаунчера.
+    # ELECTRON_OZONE_PLATFORM_HINT убран: новые версии Electron его не читают.
     NIXOS_OZONE_WL = "1";
-    ELECTRON_OZONE_PLATFORM_HINT = "auto";
+
+    # Схемы GSettings для программ без wrapGApps-обёртки (сторонние бинарники
+    # через nix-ld). Если таких не запускаете, блок можно удалить.
+    XDG_DATA_DIRS = [
+      "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+      "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+    ];
   };
 
   environment.systemPackages = with pkgs; [

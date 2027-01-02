@@ -2,10 +2,8 @@
 {
   services.tor = {
     enable = true;
-    client = {
-      enable = true;
-      dns.enable = true;
-    };
+    # SOCKS на 127.0.0.1:9050 (его же использует torsocks)
+    client.enable = true;
     settings = {
       UseBridges = true;
       ClientTransportPlugin = "obfs4 exec ${pkgs.obfs4}/bin/lyrebird";
@@ -15,8 +13,7 @@
         "obfs4 54.38.136.236:9628 8D393AA0FCCE95B2AA4204D08C6621CE915AC3A9 cert=Cs2piYdWApKjM4Dy9PE7Xv/cALeZcOLJt4qsxHzLv+XTimu7BK8GUPnlAXAPKiiSKgQLSA iat-mode=0"
         "obfs4 141.95.183.246:28496 A44F9C6A4528CDD4A11DB7F23411D1772D94A03B cert=9U4Nm+Oeh9/pCi6VBKRqKs0Jq2iNJaQIQcbOfTrBe0OIhBkxvCLmL+Z74D4VtK2Hph7wLw iat-mode=0"
       ];
-      # выделенный SOCKS-порт, не пересекается со стандартным клиентским 9050
-      # (services.tor.client.enable выше)
+      # дополнительный SOCKS-порт, отдельный от стандартного 9050
       SOCKSPort = [
         {
           addr = "127.0.0.1";
@@ -24,8 +21,6 @@
           flags = [ "IsolateClientAddr" ];
         }
       ];
-      CookieAuthentication = true;
-      SafeLogging = true;
       AvoidDiskWrites = true;
       HardwareAccel = true;
       ClientUseIPv4 = true;

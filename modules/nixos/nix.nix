@@ -1,14 +1,8 @@
-{ username, ... }:
-
 {
   nixpkgs.config.allowUnfree = true;
 
   nix = {
     settings = {
-      trusted-users = [
-        "root"
-        username
-      ];
       experimental-features = [
         "nix-command"
         "flakes"
